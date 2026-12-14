@@ -1,0 +1,43 @@
+body { font-family: Arial, sans-serif; background:#f4f4f9; margin:0; color:#333; }
+.topbar { background:#0066cc; color:#fff; padding:14px 24px; display:flex; align-items:baseline; gap:16px; }
+.topbar h1 { color:#fff; margin:0; font-size:22px; }
+.topbar span { font-size:13px; opacity:.85; }
+.layout { display:flex; gap:20px; width:92%; max-width:1100px; margin:20px auto; align-items:flex-start; }
+nav { width:190px; background:#fff; padding:14px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,.1); }
+nav h3 { margin:0 0 8px; font-size:14px; color:#666; text-transform:uppercase; }
+nav a { display:block; padding:8px 10px; border-radius:4px; }
+nav a.active { background:#e6f0fb; font-weight:bold; }
+main { flex:1; background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,.1); min-width:0; }
+main h2 { margin-top:0; }
+footer { text-align:center; font-size:13px; color:#777; padding:10px 0 30px; }
+a { color:#0066cc; text-decoration:none; } a:hover { text-decoration:underline; }
+.btn, .submit button { background:#0066cc; color:#fff; padding:9px 14px; border:none; border-radius:4px; cursor:pointer; display:inline-block; font-size:14px; }
+.btn:hover, .submit button:hover { background:#004080; text-decoration:none; }
+.btn-link { margin-left:8px; }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+table, th, td { border:1px solid #ddd; }
+th, td { padding:10px; text-align:left; vertical-align:middle; }
+th { background:#f2f2f2; }
+td.aksi { white-space:nowrap; }
+td.aksi form { display:inline; }
+.link-danger { background:none; border:none; color:#c0392b; cursor:pointer; padding:0; font-size:inherit; margin-left:6px; }
+.link-danger:hover { text-decoration:underline; }
+.input { margin-bottom:15px; }
+.input label { display:block; margin-bottom:5px; font-weight:bold; }
+.input input[type=text], .input input[type=email], .input input[type=number], .input input[type=date], .input input[type=password],
+.input input[type=file], .input select, .input textarea { width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px; font-family:inherit; }
+.input .choice label { display:inline-block; font-weight:normal; margin-right:14px; }
+.req { color:#c0392b; }
+.error { color:#c0392b; display:block; margin-top:4px; }
+.alert { padding:10px 14px; border-radius:4px; margin-bottom:16px; }
+.alert.success { background:#e8f6ec; color:#1e7a3c; border:1px solid #bfe3ca; }
+.alert.error { background:#fdecea; color:#a93226; border:1px solid #f3c0ba; }
+/* halaman latihan (tanpa template) */
+.wrap { width:80%; max-width:760px; margin:20px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,.1); }
+.wrap h2 { margin-top:0; }
+
+/* Praktikum 11 */
+.topbar .whoami { margin-left:auto; background:rgba(255,255,255,.18); padding:3px 10px; border-radius:12px; opacity:1; }
+.auth-form { max-width:380px; }
+table.info { width:auto; min-width:320px; }
+table.info th { width:170px; }
