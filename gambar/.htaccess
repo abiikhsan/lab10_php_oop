@@ -1,0 +1,4 @@
+# Folder upload: file PHP tidak boleh diakses/dieksekusi
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

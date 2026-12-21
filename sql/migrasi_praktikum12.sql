@@ -1,0 +1,6 @@
+USE latihan1;
+CREATE TABLE IF NOT EXISTS artikel (
+    id    INT AUTO_INCREMENT PRIMARY KEY,
+    judul VARCHAR(150) NOT NULL,
+    isi   TEXT NOT NULL
+);
