@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 -- Database Praktikum 8 + 10 (aplikasi modular)
+=======
+-- Database Praktikum 8 + 10 + 11 (aplikasi modular dengan autentikasi)
+>>>>>>> origin/main
 CREATE DATABASE IF NOT EXISTS latihan1 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE latihan1;
 
@@ -12,11 +16,22 @@ CREATE TABLE IF NOT EXISTS data_barang (
     gambar     VARCHAR(255) NULL
 );
 
+<<<<<<< HEAD
 -- Tabel untuk Latihan 3 (class Database) dan integrasi Form + Database
 CREATE TABLE IF NOT EXISTS users (
     id    INT AUTO_INCREMENT PRIMARY KEY,
     nama  VARCHAR(100) NOT NULL,
     email VARCHAR(120) NOT NULL UNIQUE
+=======
+-- Tabel users (Praktikum 10 + kolom autentikasi Praktikum 11)
+-- Jika tabel users lama sudah berisi data, pakai sql/migrasi_praktikum11.sql
+CREATE TABLE IF NOT EXISTS users (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    nama          VARCHAR(100) NOT NULL,
+    email         VARCHAR(120) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role          VARCHAR(20)  NOT NULL DEFAULT 'user'
+>>>>>>> origin/main
 );
 
 -- Data awal (opsional)

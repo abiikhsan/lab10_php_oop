@@ -24,7 +24,11 @@ td.aksi form { display:inline; }
 .link-danger:hover { text-decoration:underline; }
 .input { margin-bottom:15px; }
 .input label { display:block; margin-bottom:5px; font-weight:bold; }
+<<<<<<< HEAD
 .input input[type=text], .input input[type=number], .input input[type=date], .input input[type=password],
+=======
+.input input[type=text], .input input[type=email], .input input[type=number], .input input[type=date], .input input[type=password],
+>>>>>>> origin/main
 .input input[type=file], .input select, .input textarea { width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px; font-family:inherit; }
 .input .choice label { display:inline-block; font-weight:normal; margin-right:14px; }
 .req { color:#c0392b; }
@@ -35,9 +39,18 @@ td.aksi form { display:inline; }
 /* halaman latihan (tanpa template) */
 .wrap { width:80%; max-width:760px; margin:20px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,.1); }
 .wrap h2 { margin-top:0; }
+<<<<<<< HEAD
 #keyword { width:100%; max-width:360px; padding:8px; display:block; margin-top:4px; }
 #article-list article { border-bottom:1px solid #ddd; padding:6px 0 10px; }
 #article-list h3 { margin:6px 0; } #article-list p { margin:0 0 6px; }
 nav.pager { width:auto; box-shadow:none; padding:12px 0 0; }
 .btn:disabled { opacity:.4; cursor:default; }
 .input input[type=email] { width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box; }
+=======
+
+/* Praktikum 11 */
+.topbar .whoami { margin-left:auto; background:rgba(255,255,255,.18); padding:3px 10px; border-radius:12px; opacity:1; }
+.auth-form { max-width:380px; }
+table.info { width:auto; min-width:320px; }
+table.info th { width:170px; }
+>>>>>>> origin/main

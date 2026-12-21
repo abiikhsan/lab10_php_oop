@@ -109,6 +109,7 @@ class Database
 
     public function getAllUsers()
     {
+<<<<<<< HEAD
         return $this->run("SELECT * FROM users ORDER BY id")->get_result()->fetch_all(MYSQLI_ASSOC);
     }
     public function findUserByEmail($email)
@@ -152,6 +153,22 @@ class Database
         $items = $this->run("SELECT id, judul, isi FROM artikel WHERE judul LIKE ? ORDER BY id DESC LIMIT ? OFFSET ?",
             "sii", [$like, $perPage, ($page - 1) * $perPage])->get_result()->fetch_all(MYSQLI_ASSOC);
         return [$items, $total];
+=======
+        $r = $this->conn->query("SELECT id, nama, email, role FROM users ORDER BY id");
+        return $r->fetch_all(MYSQLI_ASSOC);
+    }
+
+    // Sejak Praktikum 11 kolom password_hash wajib terisi, jadi hash ikut dikirim.
+    public function insertUser($nama, $email, $passwordHash)
+    {
+        $stmt = $this->run(
+            "INSERT INTO users (nama, email, password_hash) VALUES (?, ?, ?)",
+            "sss",
+            [$nama, $email, $passwordHash]
+        );
+        $stmt->close();
+        return true;
+>>>>>>> origin/main
     }
 
     public function deleteUser($id)
@@ -162,6 +179,36 @@ class Database
         return $n > 0;
     }
 
+<<<<<<< HEAD
+=======
+    /* ---------- autentikasi (Praktikum 11) ---------- */
+
+    public function findUserByEmail($email)
+    {
+        $stmt = $this->conn->prepare(
+            "SELECT id, nama, email, password_hash, role
+             FROM users WHERE email = ? LIMIT 1"
+        );
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc() ?: null;
+    }
+
+    public function registerUser($nama, $email, $passwordHash)
+    {
+        $role = "user"; // role selalu 'user'; admin hanya lewat phpMyAdmin
+        $stmt = $this->run(
+            "INSERT INTO users (nama, email, password_hash, role)
+             VALUES (?, ?, ?, ?)",
+            "ssss",
+            [$nama, $email, $passwordHash, $role]
+        );
+        $stmt->close();
+        return true;
+    }
+
+>>>>>>> origin/main
     public function close()
     {
         $this->conn->close();

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # Laporan Praktikum 10 — PHP OOP dan Framework Modular
+=======
+# Laporan Praktikum 10 dan 11 — PHP OOP, Framework Modular, serta Autentikasi dan Manajemen Sesi
+>>>>>>> origin/main
 
 **Nama:** Abi Ikhsan Maulana | **NIM:** 312510270 | **Prodi:** Teknik Informatika | **Kampus:** Universitas Pelita Bangsa
 
@@ -65,3 +69,77 @@ Browser meminta `/lab10_php_oop/barang/tambah` → Apache menjalankan `.htaccess
 
 ## C. Pembuktian Latihan 3 No. 6 (input tidak boleh langsung digabung ke SQL)
 Input yang digabung ke string SQL dianggap sebagai bagian dari perintah, sehingga dapat diubah artinya oleh pengguna (SQL injection). Dengan prepared statement, perintah SQL dikompilasi dahulu dengan placeholder `?`, lalu data diikat sebagai parameter bertipe — isi input tidak pernah ditafsirkan sebagai SQL. Hal yang sama berlaku untuk output: `htmlspecialchars` mencegah XSS saat data dicetak ulang.
+<<<<<<< HEAD
+=======
+
+
+---
+
+# Praktikum 11 — Autentikasi dan Manajemen Sesi PHP
+
+Praktikum 11 dikerjakan pada project Praktikum 10 yang sama (`lab10_php_oop`), tanpa membuat aplikasi baru.
+CRUD barang, class `Form`, class `Database`, template, dan routing whitelist tetap dipakai.
+
+## D. Ringkasan Pengerjaan
+| Bagian modul | Hasil | File |
+|---|---|---|
+| 4. Persiapan database | Kolom `password_hash` dan `role` ditambahkan, email unik | `sql/database.sql`, `sql/migrasi_praktikum11.sql` |
+| 5. Perluasan Database | `findUserByEmail()` dan `registerUser()` | `class/Database.php` |
+| 6. Class Auth | `check`, `user`, `requireLogin`, `requireRole` | `class/Auth.php` |
+| 7. Front controller | `session_start()` paling awal, route auth/dashboard masuk whitelist, `protectedRoutes` | `index.php` |
+| 8. Registrasi | Validasi server, email unik, `password_hash()` | `module/auth/register.php` |
+| 9. Login | `password_verify()`, `session_regenerate_id(true)`, pesan gagal umum | `module/auth/login.php` |
+| 10. Dashboard + logout | Dashboard terproteksi, session dan cookie dihapus saat logout | `module/dashboard/index.php`, `module/auth/logout.php` |
+| 11. Navigasi | Menu berbeda untuk tamu dan pengguna login | `template/sidebar.php` |
+| 12.2 Pengayaan role | Route `admin/kelola` hanya untuk role `admin` | `module/admin/kelola.php`, `index.php` |
+| 13. Tugas 1-7 | Lihat tabel berikut | |
+
+| Tugas | Status |
+|---|---|
+| 1. Integrasi ke project P10, CRUD/Form/Database/template/routing dipertahankan | Selesai |
+| 2. Menu login dan registrasi saat belum login | Selesai (sidebar) |
+| 3. Tambah, ubah, hapus hanya setelah login | Selesai (`barang/tambah`, `barang/ubah`, `barang/hapus` di `$protectedRoutes`) |
+| 4. Halaman profil dari session | Selesai (`profil/index`) |
+| 5. Aturan role admin untuk satu route | Selesai (`admin/kelola`) |
+| 6. Role admin tidak bisa dipilih saat registrasi | Selesai (role dikunci `user` di `registerUser()`) |
+| 7. README diperbarui | Selesai (bagian 11-13 README) |
+
+Bagian yang disesuaikan dari Praktikum 10 agar cocok dengan modul 11: `session_start()` dipindah ke
+awal `index.php`, tabel `users` ditambah kolom autentikasi (sehingga `insertUser()` dan
+`latihan/user_input.php` ikut disesuaikan), serta template header/sidebar.
+
+## E. Pengujian
+Hasil 12 skenario dan screenshot-nya ada di **README.md bagian 12**. Semua skenario berjalan sesuai hasil yang diharapkan modul.
+
+## F. Jawaban Pertanyaan Pemahaman (Praktikum 11)
+
+**1. Perbedaan autentikasi dan otorisasi.**
+Autentikasi memastikan *siapa* pengguna itu (mis. memeriksa email dan password saat login). Otorisasi menentukan *apa yang boleh* dilakukan pengguna yang sudah dikenal (mis. hanya yang sudah login boleh membuka dashboard, hanya admin boleh membuka `admin/kelola`). Autentikasi terjadi dulu, baru otorisasi.
+
+**2. Mengapa password tidak boleh disimpan sebagai teks biasa?**
+Kalau database bocor atau dibaca orang yang tidak berhak (termasuk admin database), semua password langsung terbaca. Karena banyak orang memakai password yang sama di banyak situs, kebocoran itu merembet ke akun lain. Dengan hash, yang tersimpan hanya representasi satu arah sehingga password asli tidak bisa dibaca langsung.
+
+**3. Perbedaan `password_hash()` dan `password_verify()`.**
+`password_hash($password, PASSWORD_DEFAULT)` membuat hash (lengkap dengan salt dan algoritma) yang disimpan di database, dipakai saat registrasi. `password_verify($password, $hash)` membandingkan password yang diketik dengan hash tersimpan dan mengembalikan `true/false`, dipakai saat login. Hash yang sama password tidak akan identik tiap kali dibuat karena salt-nya acak, jadi tidak bisa dibandingkan dengan `==`.
+
+**4. Fungsi `session_start()` dan mengapa dipanggil sebelum output.**
+`session_start()` memulai atau melanjutkan session: PHP membaca cookie `PHPSESSID`, lalu memuat `$_SESSION` milik pengguna itu. Fungsi ini mengirim header cookie, sedangkan header HTTP harus dikirim sebelum isi halaman. Kalau sudah ada output (HTML, spasi, BOM), muncul error *headers already sent*. Karena itu di project ini `session_start()` ada di baris pertama `index.php`.
+
+**5. Mengapa `session_regenerate_id(true)` dipanggil setelah login?**
+Untuk mencegah *session fixation*: penyerang bisa menanamkan session ID yang sudah ia ketahui sebelum korban login. Dengan membuat ID baru setelah login (dan menghapus yang lama lewat parameter `true`), ID yang diketahui penyerang tidak berlaku lagi.
+
+**6. Data apa yang layak disimpan ke session?**
+Data identitas non-sensitif yang dibutuhkan antar halaman: `id`, `nama`, `email`, dan `role`. Password maupun `password_hash` tidak boleh disimpan di session. Data yang sering berubah atau besar lebih baik diambil dari database saat dibutuhkan.
+
+**7. Mengapa route dashboard harus diperiksa di sisi server?**
+Semua yang ada di sisi browser bisa dilihat dan dimanipulasi pengguna. Siapa pun bisa mengetik URL `/dashboard/index` langsung atau mengirim request lewat tools seperti curl. Hanya pemeriksaan di server (`Auth::requireLogin()` di router) yang benar-benar menentukan akses.
+
+**8. Perbedaan menyembunyikan menu dan membatasi akses route.**
+Menyembunyikan menu hanya mengatur tampilan; halaman tetap bisa dibuka kalau URL-nya diketahui. Membatasi akses route berarti server menolak request (redirect ke login atau 403) bila syaratnya tidak terpenuhi. Di project ini keduanya dipakai: menu admin hanya muncul untuk admin, tetapi yang mengamankan tetap `requireRole('admin')`.
+
+**9. Mengapa role tidak boleh dipilih bebas saat registrasi publik?**
+Jika role bisa dipilih atau ikut dikirim dari form, siapa pun dapat mendaftar sebagai admin dan mengambil alih aplikasi. Karena itu `registerUser()` selalu mengisi `user` dan tidak membaca field `role` dari POST. Akun admin dibuat dengan mengubah role lewat database. Hal ini diuji dengan mengirim field `role=admin` saat registrasi: akun tetap berole `user`.
+
+**10. Alur login hingga dashboard ditampilkan.**
+(1) Browser membuka `/auth/login` dan mengirim email + password lewat POST. (2) `index.php` (sudah memanggil `session_start()`) mencocokkan route `auth/login` dengan whitelist dan menjalankan `login.php`. (3) `Database::findUserByEmail()` mengambil akun dengan prepared statement. (4) `password_verify()` membandingkan password dengan `password_hash` di database. (5) Jika cocok: `session_regenerate_id(true)`, lalu `$_SESSION["user"]` diisi `id`, `nama`, `email`, `role`. (6) Pengguna diarahkan ke `/dashboard/index`. (7) Router melihat `dashboard/index` ada di `$protectedRoutes`, memanggil `Auth::requireLogin()` yang lolos karena `$_SESSION["user"]` ada. (8) Template dan `module/dashboard/index.php` dijalankan dan dashboard tampil. Bila gagal pada langkah 4, halaman login ditampilkan lagi dengan pesan umum.
+>>>>>>> origin/main
